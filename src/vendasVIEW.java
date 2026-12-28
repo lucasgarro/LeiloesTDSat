@@ -1,7 +1,13 @@
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 public class vendasVIEW extends javax.swing.JFrame {
+
+    private javax.swing.JButton btnVoltar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tabelaVendas;
 
     public vendasVIEW() {
         initComponents();
@@ -9,9 +15,7 @@ public class vendasVIEW extends javax.swing.JFrame {
         listarProdutosVendidos();
     }
 
-    @SuppressWarnings("unchecked")
     private void initComponents() {
-
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelaVendas = new javax.swing.JTable();
@@ -23,7 +27,7 @@ public class vendasVIEW extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Lucida Fax", 0, 18));
         jLabel1.setText("Produtos Vendidos");
 
-        tabelaVendas.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaVendas.setModel(new DefaultTableModel(
             new Object [][] {},
             new String [] {
                 "ID", "Nome", "Valor", "Status"
@@ -32,11 +36,7 @@ public class vendasVIEW extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tabelaVendas);
 
         btnVoltar.setText("Voltar");
-        btnVoltar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnVoltarActionPerformed(evt);
-            }
-        });
+        btnVoltar.addActionListener(evt -> btnVoltarActionPerformed(evt));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -72,19 +72,6 @@ public class vendasVIEW extends javax.swing.JFrame {
         this.dispose();
     }
 
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new vendasVIEW().setVisible(true);
-            }
-        });
-    }
-
-    private javax.swing.JButton btnVoltar;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tabelaVendas;
-
     private void listarProdutosVendidos() {
         try {
             ProdutosDAO produtosdao = new ProdutosDAO();
@@ -102,29 +89,11 @@ public class vendasVIEW extends javax.swing.JFrame {
                 });
             }
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar vendas: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Erro ao carregar vendas: " + e.getMessage());
         }
     }
+
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(() -> new vendasVIEW().setVisible(true));
+    }
 }
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    private void initComponents() {
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
-
-        pack();
-    }// </editor-fold>//GEN-END:initComponents
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    // End of variables declaration//GEN-END:variables
-
